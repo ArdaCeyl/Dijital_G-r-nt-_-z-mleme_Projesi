@@ -1,0 +1,22 @@
+# Veri seti (README içindeki Kaggle bağlantısından indirilir)
+Veri Seti/
+
+# Jupyter Notebook yedekleri
+.ipynb_checkpoints/
+
+# Python ve sanal ortamlar
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Eğitilmiş model dosyaları (büyük ikili dosyalar)
+*.keras
+*.h5
+*.weights.h5
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
