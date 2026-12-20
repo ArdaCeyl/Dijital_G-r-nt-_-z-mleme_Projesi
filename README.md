@@ -107,3 +107,30 @@ Notebook 5 ana bölümden oluşur:
    - `train_ds`'den örnek bir batch çekilerek tensör boyutları (`(32, 224, 224, 3)`) ve piksel aralığı doğrulanır.
 5. **Örnek Görüntülerin Görselleştirilmesi:**
    - 6 sınıfın her birinden birer örnek görüntü 2x3 ızgara üzerinde çizdirilerek veri bağlantısının doğru çalıştığı görsel olarak kontrol edilir.
+
+---
+
+6. **Model Mimarisi ve Eğitim Özeti (Commit 2)**
+
+### Seçilen Model Mimarisi (`baseline_cnn`)
+Güneş paneli kusur tespiti (6 sınıf) için sıfırdan tasarlanmış 4 bloklu bir Evrişimli Sinir Ağı (CNN) kullanılmıştır:
+* **Giriş Katmanı:** `224 x 224 x 3` (RGB)
+* **Evrişim Blokları:** 4 adet blok (`32 → 64 → 128 → 256` filtre, `3x3 Conv2D` + `BatchNormalization` + `ReLU` + `MaxPooling2D`)
+* **Sınıflandırma Başlığı:** `GlobalAveragePooling2D` → `Dense(128, activation='relu')` → `Dropout(0.4)` → `Dense(6, activation='softmax')`
+
+### Hiperparametreler ve Eğitim Ayarları
+| Parametre | Değer |
+| :--- | :--- |
+| **Optimizer** | Adam (`learning_rate=0.0005`) |
+| **Kayıp Fonksiyonu** | `sparse_categorical_crossentropy` |
+| **Değerlendirme Metriği** | `accuracy` |
+| **Epoch Sayısı** | 15 |
+| **Sınıf Dengesizliği** | `compute_class_weight('balanced')` |
+| **Callbacks** | `EarlyStopping`, `ReduceLROnPlateau`, `ModelCheckpoint` |
+
+### Eğitim Sonuçları Özeti
+* **Eğitim Doğruluğu (Train Accuracy):** ~%66 seviyesinden başlayıp 15. epoch sonunda **~%83** seviyesine yükselmiştir.
+* **Doğrulama Doğruluğu (Val Accuracy):** Dalgalı bir seyirle birlikte 15. epoch sonunda **~%75** seviyesine ulaşmıştır.
+* **Kayıp (Loss):** Eğitim kaybı ~1.0'dan **~0.50**'ye inerken, doğrulama kaybı 4. ve 13. epoch civarında sıçramalar yaptıktan sonra **~0.77** seviyesinde tamamlanmıştır.
+
+
