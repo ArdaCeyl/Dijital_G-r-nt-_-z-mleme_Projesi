@@ -133,4 +133,37 @@ Güneş paneli kusur tespiti (6 sınıf) için sıfırdan tasarlanmış 4 bloklu
 * **Doğrulama Doğruluğu (Val Accuracy):** Dalgalı bir seyirle birlikte 15. epoch sonunda **~%75** seviyesine ulaşmıştır.
 * **Kayıp (Loss):** Eğitim kaybı ~1.0'dan **~0.50**'ye inerken, doğrulama kaybı 4. ve 13. epoch civarında sıçramalar yaptıktan sonra **~0.77** seviyesinde tamamlanmıştır.
 
+### Sınıf Bazlı Test Performans Raporu
+
+| Sınıf | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| Bird-drop | 0.00 | 0.00 | 0.00 | 17 |
+| Clean | 0.00 | 0.00 | 0.00 | 18 |
+| Dusty | 0.48 | 0.81 | 0.60 | 16 |
+| Electrical-damage | 0.22 | 0.92 | 0.35 | 13 |
+| Physical-Damage | 0.00 | 0.00 | 0.00 | 15 |
+| Snow-Covered | 0.85 | 0.69 | 0.76 | 16 |
+| **Accuracy** | | | **0.38** | **95** |
+| Macro Avg | 0.26 | 0.40 | 0.29 | 95 |
+| Weighted Avg | 0.25 | 0.38 | 0.28 | 95 |
+
+> **Değerlendirme:** 6 sınıflı bir problemde rastgele tahmin olasılığı ~%16.7'dir. Model görsel olarak belirgin olan `Snow-Covered` (F1: 0.76) ve `Dusty` (F1: 0.60) sınıflarında güçlü sonuç verirken, `Bird-drop`, `Clean` ve `Physical-Damage` sınıflarını `Electrical-damage` / `Dusty` sınıflarına yönlendirmiştir. Bu sonuç, küçük veri setinde sıfırdan eğitilen temel bir CNN mimarisinin kapasite sınırını ortaya koymaktadır.
+
+## Görselleştirmeler
+
+### Eğitim ve Doğrulama Grafikleri
+![Eğitim ve Doğrulama Grafikleri](cnn_egitim_grafikleri.png)
+
+### Karışıklık Matrisi (Confusion Matrix)
+![Confusion Matrix](confusion_matrix.png)
+
+### Örnek Tahminler
+![Örnek Tahminler](ornek_tahminler.png)
+
+## Kullanılan Teknolojiler
+* Python
+* TensorFlow / Keras
+* NumPy, Matplotlib, Seaborn
+* Scikit-learn
+* Jupyter Notebook
 
