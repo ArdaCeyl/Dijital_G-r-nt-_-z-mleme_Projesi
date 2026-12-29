@@ -7,3 +7,4 @@ seaborn==0.13.2
 pillow==12.3.0
 scikit-learn==1.7.2
 jupyter>=1.0.0
+streamlit>=1.40.0

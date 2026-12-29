@@ -1,6 +1,9 @@
 # Veri seti (README içindeki Kaggle bağlantısından indirilir)
 Veri Seti/
 
+# Kullanıcı düzeltme / geri bildirim kayıtları
+geri_bildirim/
+
 # Jupyter Notebook yedekleri
 .ipynb_checkpoints/
 
