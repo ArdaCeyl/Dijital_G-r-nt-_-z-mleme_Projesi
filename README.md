@@ -21,11 +21,14 @@ proje görüntü/
 │   └── test/
 │       └── ... (aynı 6 sınıf)
 ├── gunes_paneli_projesi.ipynb     # Ana Jupyter Notebook (uçtan uca eğitim ve değerlendirme)
+├── app.py                         # Streamlit web arayüzü (canlı tahmin ve geri bildirim)
+├── baslat_streamlit.bat           # Windows için tek tıkla Streamlit başlatıcı
 ├── requirements.txt               # Python bağımlılıkları
 ├── cnn_egitim_grafikleri.png      # Eğitim/doğrulama doğruluk ve kayıp grafikleri
 ├── confusion_matrix.png           # Test seti karışıklık matrisi
 ├── ornek_tahminler.png            # Tüm sınıflardan karışık örnek tahminler
 ├── en_iyi_cnn_modeli.keras        # Eğitimde kaydedilen en iyi model (.gitignore içinde)
+├── geri_bildirim/                 # Arayüzden kaydedilen düzeltmeler (.gitignore içinde)
 └── README.md
 ```
 
@@ -80,7 +83,7 @@ pip install -r requirements.txt
 
 > **Alternatif (`venv`):** Conda kullanmıyorsanız `python -m venv .venv` ve Windows'ta `.venv\Scripts\activate` (macOS/Linux: `source .venv/bin/activate`) komutlarıyla sanal ortam açıp `pip install -r requirements.txt` komutunu çalıştırabilirsiniz.
 
-> **Test edilen ortam:** Python `3.10.22`, `tensorflow 2.21.0`, `keras 3.12.4`, `numpy 2.2.6`, `pandas 2.3.3`, `matplotlib 3.10.9`, `seaborn 0.13.2`, `pillow 12.3.0`, `scikit-learn 1.7.2`.
+> **Test edilen ortam:** Python `3.10.22`, `tensorflow 2.21.0`, `keras 3.12.4`, `numpy 2.2.6`, `pandas 2.3.3`, `matplotlib 3.10.9`, `seaborn 0.13.2`, `pillow 12.3.0`, `scikit-learn 1.7.2`, `streamlit 1.65.0`.
 
 ---
 
@@ -97,7 +100,35 @@ pip install -r requirements.txt
 
 ---
 
-## 5. `gunes_paneli_projesi.ipynb` Bölümleri
+## 5. Web Arayüzü Nasıl Çalıştırılır? (Streamlit)
+
+Eğitilmiş `en_iyi_cnn_modeli.keras` modeli klasörde mevcutsa (yoksa önce yukarıdaki notebook'u bir kez çalıştırarak oluşturun), arayüzü iki şekilde başlatabilirsiniz:
+
+### Yöntem A — Windows Başlatıcı (`baslat_streamlit.bat`) *(Önerilen)*
+1. Proje klasöründeki **`baslat_streamlit.bat`** dosyasına çift tıklayın.
+2. Başlatıcı sırasıyla şu Python ortamlarını otomatik olarak kontrol eder:
+   - `%USERPROFILE%\anaconda3\envs\gunes_paneli\python.exe` *(önerilen ortam adı)*
+   - `%USERPROFILE%\anaconda3\envs\my_env_1\python.exe`
+   - İkisi de yoksa sistemdeki aktif `python` komutu
+3. Açılan komut penceresi Streamlit sunucusunu başlatır ve tarayıcıda **`http://localhost:8501`** adresini açar. Kapatmak için komut penceresini kapatmanız yeterlidir.
+
+### Yöntem B — Terminal Komutu
+Ortamınızı aktif ettikten sonra proje klasöründe şu komutu çalıştırın:
+```bash
+conda activate gunes_paneli
+streamlit run app.py
+```
+
+### Arayüz Özellikleri (`app.py`)
+* **Canlı Analiz:** Kendi fotoğrafınızı yükleme veya `Veri Seti/test` klasöründen gerçek örnek seçme, anlık sınıf tahmini, 6 sınıf olasılık çubukları, önem rozeti ve bakım önerisi.
+* **Hata Önleme ve Kalite Kontrolü:** Ayarlanabilir **düşük güven uyarı eşiği (%)**, **Test-Time Augmentation (TTA)** seçeneği ve karanlık/parlak/bulanık görseller için otomatik uyarı.
+* **Geri Bildirim Havuzu:** Yanlış veya belirsiz tahminlerde doğru sınıfı bildirerek görüntüyü `geri_bildirim/<dogru_sinif>/` klasörüne ve `geri_bildirim/kayitlar.csv` dosyasına kaydetme (ileride yeniden eğitim için).
+* **Model Performansı:** Gerçek test metrikleri (`%71.58` doğruluk, `0.7008` kayıp, `0.72` Macro F1), sınıf bazlı tablo ve 3 değerlendirme grafiği.
+* **Son Analizler:** Oturumdaki tahminlerin filtreli tablosu (`Tümü / Düşük Güven / Düzeltilmiş`) ve CSV indirme desteği.
+
+---
+
+## 6. `gunes_paneli_projesi.ipynb` Bölümleri
 
 1. **Kütüphanelerin İçe Aktarılması ve Cihaz Kontrolü:** Gerekli kütüphaneler yüklenir, `keras.utils.set_random_seed(42)` ayarlanır ve CPU/GPU bilgisi yazdırılır.
 2. **Veri Seti Yollarının Tanımlanması ve Kontrolü:** `BASE_DIR = Path("Veri Seti")` üzerinden `train`, `val` ve `test` yolları doğrulanır.
@@ -113,7 +144,7 @@ pip install -r requirements.txt
 
 ---
 
-## 6. Model Mimarisi ve Eğitim Sonuçları
+## 7. Model Mimarisi ve Eğitim Sonuçları
 
 ### Seçilen Model Mimarisi (`baseline_cnn`)
 * **Giriş Katmanı:** `224 x 224 x 3` (RGB)
@@ -159,7 +190,7 @@ pip install -r requirements.txt
 
 ---
 
-## 7. Görselleştirmeler
+## 8. Görselleştirmeler
 
 ### Eğitim ve Doğrulama Grafikleri
 ![Eğitim ve Doğrulama Grafikleri](cnn_egitim_grafikleri.png)
@@ -172,7 +203,7 @@ pip install -r requirements.txt
 
 ---
 
-## 8. Gelecek Geliştirme Önerileri
+## 9. Gelecek Geliştirme Önerileri
 * `train / val / test` oranını daha dengeli hale getirmek (ör. `%70 / %15 / %15`).
 * Küçük veri setinde özellikle `Physical-Damage`, `Bird-drop` ve `Clean` ayrımını güçlendirmek için **Transfer Learning** (`MobileNetV2`, `EfficientNetB0` veya `ResNet50`) denemek.
 * Hafif ek veri artırma teknikleri (`RandomZoom`, `RandomContrast`) ile genelleme performansını artırmak.
@@ -185,3 +216,4 @@ pip install -r requirements.txt
 * NumPy, Pandas, Matplotlib, Seaborn, Pillow
 * Scikit-learn
 * Jupyter Notebook
+* Streamlit
